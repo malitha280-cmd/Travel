@@ -1,0 +1,134 @@
+
+/* ============================================================
+   SRI LANKA 5M VIAGGIO — Content data + dynamic rendering
+   ============================================================ */
+'use strict';
+
+/* ---------- Destinations ---------- */
+const DESTINATIONS = [
+  { tag:'Ancient Wonder', name:'Sigiriya', desc:'Climb the legendary Lion Rock fortress, a UNESCO World Heritage site rising 200 metres from the jungle.', img:'https://images.unsplash.com/photo-1586195981548-6f5c0d6989f9?auto=format&fit=crop&w=800&q=80' },
+  { tag:'Culture', name:'Kandy', desc:'The cultural capital — home to the sacred Temple of the Tooth and the colourful Esala Perahera festival.', img:'https://images.unsplash.com/photo-1598890777032-bde83547a248?auto=format&fit=crop&w=800&q=80' },
+  { tag:'Mountains', name:'Ella', desc:'Misty mountain village with the Nine Arches Bridge, Little Adam\u2019s Peak and breathtaking Ella Gap views.', img:'https://images.unsplash.com/photo-1586195981384-5a38f3e189d6?auto=format&fit=crop&w=800&q=80' },
+  { tag:'Tea Country', name:'Nuwara Eliya', desc:'\u201CLittle England\u201D — cool climate, rose gardens, Gregory Lake and endless emerald tea plantations.', img:'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=800&q=80' },
+  { tag:'Wildlife', name:'Yala', desc:'Sri Lanka\u2019s premier safari park — leopards, elephants, sloth bears and over 200 bird species.', img:'https://images.unsplash.com/photo-1551009175-8a68da93d5f9?auto=format&fit=crop&w=800&q=80' },
+  { tag:'Beach', name:'Mirissa', desc:'Golden sands, palm trees, whale watching and the iconic Coconut Tree Hill — the island\u2019s coolest beach town.', img:'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=800&q=80' },
+  { tag:'Heritage', name:'Galle', desc:'Wander the cobbled streets of the 17th-century Dutch Fort, a UNESCO site filled with caf\u00e9s and boutiques.', img:'https://images.unsplash.com/photo-1587550771507-a8b40d3a0f7d?auto=format&fit=crop&w=800&q=80' },
+  { tag:'Water Sports', name:'Bentota', desc:'River safaris, jet skiing, snorkelling and luxury beach resorts on the sun-drenched south-west coast.', img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80' },
+  { tag:'Ancient Kingdom', name:'Anuradhapura', desc:'Explore the island\u2019s first capital — ancient stupas, sacred Bodhi tree and 2,000 years of history.', img:'https://images.unsplash.com/photo-1598890777032-bde83547a248?auto=format&fit=crop&w=800&q=80&sat=-100' },
+  { tag:'Coastal Paradise', name:'Trincomalee', desc:'Powder-white beaches, the natural harbour of Nilaveli and the sacred Koneswaram Temple on Swami Rock.', img:'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=800&q=80' },
+];
+
+/* ---------- Tour packages ---------- */
+const PACKAGES = [
+  { days:'3 Days / 2 Nights', title:'Classic Highlights', route:'Colombo \u2192 Kandy \u2192 Sigiriya',
+    features:['Sacred Temple of the Tooth','Sigiriya Lion Rock climb','Royal Botanic Gardens, Peradeniya','Cultural dance show in Kandy'],
+    img:'https://images.unsplash.com/photo-1586195981548-6f5c0d6989f9?auto=format&fit=crop&w=800&q=80' },
+  { days:'5 Days / 4 Nights', title:'Hill Country Escape', route:'Colombo \u2192 Kandy \u2192 Nuwara Eliya \u2192 Ella',
+    features:['Tea plantation & factory visit','Scenic train ride through the hills','Nine Arches Bridge, Ella','Gregory Lake boat ride'],
+    img:'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=800&q=80', featured:true },
+  { days:'7 Days / 6 Nights', title:'Wildlife & Adventure', route:'Sigiriya \u2192 Kandy \u2192 Nuwara Eliya \u2192 Yala \u2192 Mirissa',
+    features:['Full-day Yala leopard safari','Whale watching in Mirissa','White-water rafting in Kitulgala','Horton Plains World\u2019s End hike'],
+    img:'https://images.unsplash.com/photo-1551009175-8a68da93d5f9?auto=format&fit=crop&w=800&q=80' },
+  { days:'10 Days / 9 Nights', title:'Grand Island Tour', route:'Anuradhapura \u2192 Sigiriya \u2192 Kandy \u2192 Ella \u2192 Yala \u2192 Galle \u2192 Bentota',
+    features:['All 6 UNESCO World Heritage sites','Leopard safari + whale watching','Dutch Fort of Galle & beach stay','Private chauffeur-guide throughout'],
+    img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80' },
+  { days:'Flexible', title:'Customized Private Tours', route:'Your route — designed with you',
+    features:['100% tailor-made itinerary','Luxury or boutique hotel options','Honeymoon & family specialists','24/7 personal trip coordinator'],
+    img:'https://images.unsplash.com/photo-1588258525935-3e6c0704ee65?auto=format&fit=crop&w=800&q=80' },
+  { days:'Add-on', title:'Honeymoon Bliss', route:'Nuwara Eliya \u2192 Ella \u2192 Mirissa \u2192 Bentota',
+    features:['Romantic candle-lit beach dinners','Private villa & pool upgrades','Couples spa treatments','Sunset catamaran cruise'],
+    img:'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=800&q=80' },
+];
+
+/* ---------- Testimonials ---------- */
+const TESTIMONIALS = [
+  { text:'From the moment we landed, everything was flawless. Our driver-guide became a friend, and the itinerary was perfect. Sri Lanka 5M Viaggio gave us the honeymoon of our dreams!', name:'Sofia & Marco Rossi', from:'Milan, Italy', stars:5, img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80' },
+  { text:'The Yala safari alone was worth the trip — we saw three leopards in one morning! Professional, punctual and incredibly knowledgeable team. Highly recommended.', name:'James Whitfield', from:'London, UK', stars:5, img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80' },
+  { text:'We travelled with two kids and the team thought of everything: child seats, flexible timings, amazing hotels. A stress-free family holiday we will never forget.', name:'Anna Müller', from:'Munich, Germany', stars:5, img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80' },
+  { text:'Ten days, six UNESCO sites, one unforgettable adventure. The train ride through Ella and the whale watching in Mirissa were absolute highlights. Grazie mille!', name:'Luca Bianchi', from:'Rome, Italy', stars:5, img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80' },
+];
+
+/* ---------- Gallery ---------- */
+const GALLERY = [
+  { title:'Sigiriya — The Lion Rock at Sunrise', cls:'g-wide', img:'https://images.unsplash.com/photo-1586195981548-6f5c0d6989f9?auto=format&fit=crop&w=1000&q=80' },
+  { title:'Tea Plantations of Nuwara Eliya', cls:'g-tall', img:'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=800&q=80' },
+  { title:'Leopard — Yala National Park', cls:'', img:'https://images.unsplash.com/photo-1551009175-8a68da93d5f9?auto=format&fit=crop&w=800&q=80' },
+  { title:'Mirissa — Golden Beach Paradise', cls:'', img:'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=800&q=80' },
+  { title:'Nine Arches Bridge, Ella', cls:'g-wide', img:'https://images.unsplash.com/photo-1586195981384-5a38f3e189d6?auto=format&fit=crop&w=1000&q=80' },
+  { title:'Whale Watching off the South Coast', cls:'', img:'https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=800&q=80' },
+  { title:'Surf & Sun in Bentota', cls:'', img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80' },
+  { title:'Temple of the Tooth, Kandy', cls:'', img:'https://images.unsplash.com/photo-1598890777032-bde83547a248?auto=format&fit=crop&w=800&q=80' },
+  { title:'Stilt Fishermen — Southern Coast', cls:'g-tall', img:'https://images.unsplash.com/photo-1598890777032-bde83547a248?auto=format&fit=crop&w=800&q=80&blur=2' },
+  { title:'Sunset over Trincomalee', cls:'', img:'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=800&q=80' },
+];
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+
+/* Destinations */
+document.getElementById('destGrid').innerHTML = DESTINATIONS.map(d => `
+  <article class="dest-card">
+    <img src="${d.img}" alt="${d.name}, Sri Lanka" loading="lazy">
+    <div class="dest-info">
+      <span class="dest-tag">${d.tag}</span>
+      <h3>${d.name}</h3>
+      <p>${d.desc}</p>
+      <a href="#contact" class="dest-link">Explore More <span>&rarr;</span></a>
+    </div>
+  </article>`).join('');
+
+/* Packages */
+document.getElementById('packGrid').innerHTML = PACKAGES.map(p => `
+  <article class="pack-card ${p.featured ? 'featured' : ''}">
+    <div class="pack-img">
+      <img src="${p.img}" alt="${p.title} tour package" loading="lazy">
+      <span class="pack-days">${p.days}</span>
+      ${p.featured ? '<span class="featured-badge">Most Popular</span>' : ''}
+    </div>
+    <div class="pack-body">
+      <h3>${p.title}</h3>
+      <p class="pack-route">${p.route}</p>
+      <ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+      <div class="pack-foot">
+        <div class="pack-price"><small>Price</small><span>Contact for Quotation</span></div>
+        <button class="btn btn-green" style="padding:12px 26px;font-size:.85rem" data-wa="Hello! I'm interested in the '${p.title}' package (${p.days}). Please send me a quotation.">Book Now</button>
+      </div>
+    </div>
+  </article>`).join('');
+
+/* Testimonials */
+const slider = document.getElementById('testiSlider');
+const dotsWrap = document.getElementById('testiDots');
+slider.innerHTML = TESTIMONIALS.map(t => `
+  <div class="testi-slide">
+    <div class="testi-stars">${'\u2605'.repeat(t.stars)}</div>
+    <p class="testi-quote">&ldquo;${t.text}&rdquo;</p>
+    <div class="testi-author">
+      <img src="${t.img}" alt="${t.name}">
+      <div><strong>${t.name}</strong><span>${t.from}</span></div>
+    </div>
+  </div>`).join('');
+dotsWrap.innerHTML = TESTIMONIALS.map((_, i) => `<button aria-label="Testimonial ${i+1}"></button>`).join('');
+
+/* Gallery */
+document.getElementById('galleryGrid').innerHTML = GALLERY.map(g => `
+  <div class="g-item ${g.cls}" data-title="${g.title}">
+    <img src="${g.img}" alt="${g.title}" loading="lazy">
+  </div>`).join('');
+
+/* Animated stat counters */
+const statObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    statObserver.unobserve(e.target);
+    const target = +e.target.dataset.count;
+    const dur = 1600, t0 = performance.now();
+    (function tick(now) {
+      const k = Math.min((now - t0) / dur, 1);
+      e.target.textContent = Math.floor(target * (1 - Math.pow(1 - k, 3))).toLocaleString() + (target === 98 ? '%' : '+');
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => statObserver.observe(el));
